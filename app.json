@@ -3,18 +3,25 @@
     "name": "Fluxo",
     "slug": "fluxo-app",
     "scheme": "fluxoapp",
+    "icon": "./icon.png",
     "version": "1.0.0",
     "android": {
-      "package": "com.kolaashbel06.fluxoapp"
+      "package": "com.kolaashbel06.fluxoapp",
+      "adaptiveIcon": {
+        "foregroundImage": "./icon.png",
+        "backgroundColor": "#000000"
+      }
     },
     "ios": {
       "bundleIdentifier": "com.kolaashbel06.fluxoapp"
     },
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
     "splash": {
+      "image": "./icon.png",
+      "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
     "plugins": [
       "expo-splash-screen",
       "expo-secure-store"
