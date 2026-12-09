@@ -99,7 +99,7 @@ export const EditProfileScreen = ({ navigation }: any) => {
         if (!user || !active) return;
         setUserId(user.id);
 
-        const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+        const { data } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
         if (data && active) {
           const values = {
             displayName: data.display_name || '',
@@ -242,7 +242,7 @@ export const EditProfileScreen = ({ navigation }: any) => {
       }
       if (bioChanged) updates.bio = bio.trim();
 
-      const { error } = await supabase.from('profiles').update(updates).eq('id', userId);
+      const { error } = await supabase.from('profiles').upsert({ id: userId, ...updates });
       if (error) {
         if ((error as any).code === '23505') {
           setUsernameStatus('taken');

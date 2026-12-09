@@ -40,7 +40,7 @@ export const ProfileScreen = ({ navigation }: any) => {
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState(0);
   const [tabsWidth, setTabsWidth] = useState(0);
 
@@ -53,16 +53,20 @@ export const ProfileScreen = ({ navigation }: any) => {
 
   const fetchProfile = useCallback(async () => {
     try {
-      setError(false);
+      setError(null);
+      // getSession lit la session locale : plus rapide et ne dépend pas du réseau
       const {
-        data: { user },
-      } = await supabase.auth.getUser();
+        data: { session },
+      } = await supabase.auth.getSession();
+      const user = session?.user;
       if (!user) return;
-      const { data, error: err } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+
+      // maybeSingle : pas d'erreur si le profil n'existe pas encore
+      const { data, error: err } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
       if (err) throw err;
-      setProfile(data);
-    } catch {
-      setError(true);
+      setProfile(data ?? {});
+    } catch (e: any) {
+      setError(e?.message || 'Erreur inconnue');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -128,6 +132,7 @@ export const ProfileScreen = ({ navigation }: any) => {
       <View style={styles.center}>
         <Ionicons name="cloud-offline-outline" size={48} color="#555" />
         <Text style={styles.errorTitle}>Impossible de charger le profil</Text>
+        <Text style={styles.errorDetail}>{error}</Text>
         <TouchableOpacity style={styles.retryButton} onPress={() => { setLoading(true); fetchProfile(); }}>
           <Text style={styles.retryText}>Réessayer</Text>
         </TouchableOpacity>
@@ -300,17 +305,17 @@ const styles = StyleSheet.create({
   editButton: {
     flex: 1,
     maxWidth: 240,
-    height: 46,
-    borderRadius: 12,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: '#1C1C1E',
     justifyContent: 'center',
     alignItems: 'center',
   },
   editButtonText: { color: '#FFF', fontWeight: '700', fontSize: 15 },
   iconButton: {
-    width: 46,
-    height: 46,
-    borderRadius: 12,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: '#1C1C1E',
     justifyContent: 'center',
     alignItems: 'center',
@@ -345,7 +350,8 @@ const styles = StyleSheet.create({
   emptyTitle: { color: '#FFF', fontSize: 17, fontWeight: '700' },
   emptyText: { color: '#777', fontSize: 13, textAlign: 'center', marginTop: 6, lineHeight: 18 },
 
-  errorTitle: { color: '#AAA', fontSize: 15, marginTop: 14, marginBottom: 18 },
-  retryButton: { backgroundColor: COLORS.accent, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 12 },
+  errorTitle: { color: '#AAA', fontSize: 15, marginTop: 14, marginBottom: 6 },
+  errorDetail: { color: '#666', fontSize: 12, textAlign: 'center', marginBottom: 18, paddingHorizontal: 20 },
+  retryButton: { backgroundColor: COLORS.accent, paddingHorizontal: 24, paddingVertical: 13, borderRadius: 24 },
   retryText: { color: '#000', fontWeight: '800' },
 });

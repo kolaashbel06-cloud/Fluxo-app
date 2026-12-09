@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, backgroundColor: '#000', justifyContent: 'center', alignItems: 'center', padding: 24 },
 
   stateTitle: { color: '#AAA', fontSize: 15, marginTop: 14, marginBottom: 18, textAlign: 'center' },
-  retryButton: { backgroundColor: COLORS.accent, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 12 },
+  retryButton: { backgroundColor: COLORS.accent, paddingHorizontal: 24, paddingVertical: 13, borderRadius: 24 },
   retryText: { color: '#000', fontWeight: '800' },
 
   footer: { justifyContent: 'center', alignItems: 'center' },
