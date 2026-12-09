@@ -6,7 +6,11 @@ export interface Video {
   caption: string;
   music_name: string;
   likes_count: number;
-  profiles: { username: string; avatar_url: string; };
+  profiles: { 
+    display_name: string; 
+    username: string; 
+    avatar_url: string; 
+  };
 }
 
 interface AppState {
