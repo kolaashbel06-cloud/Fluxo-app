@@ -232,8 +232,13 @@ export const LoginScreen = () => {
       {/* Halo décoratif en arrière-plan */}
       <Animated.View
         pointerEvents="none"
-        style={[styles.halo, { opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.5] }) }]}
-      />
+        style={[styles.halo, { opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.65, 1] }) }]}
+      >
+        <LinearGradient
+          colors={[COLORS.accent + '45', COLORS.accent + '14', 'transparent']}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
 
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.flex}>
         <ScrollView
@@ -417,16 +422,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#000' },
   content: { flexGrow: 1, justifyContent: 'center', padding: 24 },
 
-  halo: {
-    position: 'absolute',
-    top: -120,
-    alignSelf: 'center',
-    width: 360,
-    height: 360,
-    borderRadius: 180,
-    backgroundColor: COLORS.accent,
-    opacity: 0.3,
-  },
+  halo: { position: 'absolute', top: 0, left: 0, right: 0, height: 440 },
 
   header: { alignItems: 'center', marginBottom: 40 },
   logoText: {
@@ -441,8 +437,8 @@ const styles = StyleSheet.create({
   subtitle: { color: '#888', fontSize: 14, letterSpacing: 2, marginTop: 10 },
 
   formContainer: {
-    padding: 24,
-    borderRadius: 30,
+    padding: 26,
+    borderRadius: 40,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.15)',
@@ -452,8 +448,8 @@ const styles = StyleSheet.create({
   googleButton: {
     flexDirection: 'row',
     backgroundColor: '#FFF',
-    height: 60,
-    borderRadius: 16,
+    height: 64,
+    borderRadius: 32,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
@@ -462,8 +458,8 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 2,
   },
-  googleIconContainer: { position: 'absolute', left: 16, width: 32, height: 32, justifyContent: 'center' },
-  googleLogo: { width: 32, height: 32, resizeMode: 'contain' },
+  googleIconContainer: { position: 'absolute', left: 24, width: 30, height: 30, justifyContent: 'center' },
+  googleLogo: { width: 30, height: 30, resizeMode: 'contain' },
   googleButtonText: { color: '#000', fontSize: 16, fontWeight: '800' },
 
   dividerContainer: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
@@ -476,20 +472,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(0,0,0,0.6)',
-    borderRadius: 16,
-    paddingHorizontal: 16,
+    borderRadius: 32,
+    height: 62,
+    paddingHorizontal: 22,
     marginBottom: 14,
     borderWidth: 1,
     borderColor: '#333',
   },
   inputWrapperFocused: { borderColor: COLORS.accent },
-  input: { flex: 1, paddingVertical: 18, paddingHorizontal: 12, color: '#FFF', fontSize: 16 },
+  input: { flex: 1, height: '100%', paddingVertical: 0, paddingHorizontal: 12, color: '#FFF', fontSize: 16 },
 
   feedback: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
-    borderRadius: 12,
+    padding: 14,
+    borderRadius: 20,
     marginBottom: 12,
     borderWidth: 1,
   },
@@ -500,7 +497,7 @@ const styles = StyleSheet.create({
   forgotButton: { alignSelf: 'flex-end', marginBottom: 16, paddingVertical: 4 },
   forgotText: { color: '#888', fontSize: 13, fontWeight: '600' },
 
-  primaryButton: { height: 60, borderRadius: 16, justifyContent: 'center', alignItems: 'center', marginTop: 4 },
+  primaryButton: { height: 64, borderRadius: 32, justifyContent: 'center', alignItems: 'center', marginTop: 4 },
   buttonText: { color: '#000', fontSize: 16, fontWeight: '900', letterSpacing: 1 },
 
   switchButton: { marginTop: 20, paddingVertical: 4 },
